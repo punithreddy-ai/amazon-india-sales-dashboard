@@ -339,4 +339,3 @@ Customer-level analysis, customer segmentation and repeat purchase behaviour are
 Product return reasons and customer feedback are not available in the dataset.
 Delivery performance is analyzed through fulfilment methods, but detailed delivery times and logistics costs are not available.
 The dashboard uses Excel formulas and charts; it does not include predictive analytics or machine learning models.
->>>>>>> 0f4537d4962120962804aec63bdcff22ec3e9593
