@@ -1,11 +1,6 @@
 # Amazon India Sales Dashboard
 
-<<<<<<< HEAD
-**Student:** PUNITHREDDY K R  
-**Tool Used:** Microsoft Excel
-=======
-**Student:** [PUNITHREDDY K R]   |   **Tool Used:** [Microsoft Excel]
->>>>>>> 0f4537d4962120962804aec63bdcff22ec3e9593
+**Student:** PUNITHREDDY K R  | **Tool Used:** Microsoft Excel
 
 ## 1. Project Overview
 
@@ -15,7 +10,6 @@ It provides a clear overview of sales, profit, product performance, order status
 
 ## 2. Dataset
 
-<<<<<<< HEAD
 - **Dataset File:** `Amazon_Sales_Data_India.xlsx`
 - **Sheet Name:** `Amazon Sales Data India`
 - **Total Records:** 10,000 orders
@@ -40,7 +34,7 @@ It provides a clear overview of sales, profit, product performance, order status
 - **Category & Product Performance:** Category-wise sales, profit, units sold and top 10 products.
 - **Order Status & Revenue Loss:** Delivered, shipped, returned and cancelled orders, return rate, cancellation rate and revenue loss.
 - **Payment, Fulfilment & Geographic Performance:** Payment methods, fulfilment methods and state-wise sales, profit and orders.
-=======
+
 Dataset File: Amazon_Sales_Data_India.xlsx
 
 Sheet Name: Amazon Sales Data India
@@ -80,13 +74,11 @@ States: 10
 - Order Status & Revenue Loss: Delivered, shipped, returned and cancelled orders, return rate, cancellation rate and revenue loss.
 
 - Payment, Fulfilment & Geographic Performance: Payment methods, fulfilment methods and state-wise sales, profit and orders.
->>>>>>> 0f4537d4962120962804aec63bdcff22ec3e9593
 
 ## 3. Data Preparation
 
 Before building the dashboard, the dataset was explored and prepared to ensure accurate calculations and meaningful visualizations.
 
-<<<<<<< HEAD
 ### Checks performed
 
 - Checked all 10,000 records for missing values.
@@ -107,7 +99,7 @@ Before building the dashboard, the dataset was explored and prepared to ensure a
 - Returned orders were retained to calculate return rates and revenue loss.
 - Returned and cancelled orders have ₹0 profit in the dataset.
 - Their sales values were included when calculating gross order sales and revenue loss, rather than treating them as successful completed sales.
-=======
+
 #### Checks performed:
 
 - Checked all 10,000 records for missing values.
@@ -138,12 +130,10 @@ Before building the dashboard, the dataset was explored and prepared to ensure a
 
 - Their sales values were included when calculating gross order sales and revenue loss, rather than treating them as successful completed sales.
 
->>>>>>> 0f4537d4962120962804aec63bdcff22ec3e9593
 - This approach allows management to understand both the business generated and the revenue affected by returns and cancellations.
 
 ## 4. KPI Definitions
 
-<<<<<<< HEAD
 The dashboard uses Excel formulas such as `SUMIFS`, `COUNTIFS`, `INDEX` and `MATCH` to calculate KPIs dynamically based on the selected filters.
 
 | KPI | Calculation |
@@ -257,7 +247,7 @@ All relevant KPI cards, charts and summary values update automatically based on 
 - Product return reasons and customer feedback are not available in the dataset.
 - Delivery performance is analyzed through fulfilment methods, but detailed delivery times and logistics costs are not available.
 - The dashboard uses Excel formulas and charts; it does not include predictive analytics or machine learning models.
-=======
+
 The dashboard uses Excel formulas such as SUMIFS, COUNTIFS, INDEX and MATCH to calculate KPIs dynamically based on the selected filters.
 
 KPI Calculation
