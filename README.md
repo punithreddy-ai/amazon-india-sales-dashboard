@@ -1,224 +1,181 @@
-# Amazon India Dashboard
+# Amazon India Sales Dashboard
 
-An easy-to-read Excel dashboard that shows how Amazon India is performing: sales, profit, products, orders, returns, payments, delivery and states, all in one place.
+**Student:** [PUNITHREDDY K R]   |   **Tool Used:** [Microsoft Excel]
 
----
+## 1. Project Overview
 
-## 1. Problem Statement
+The Amazon India Sales Dashboard is an Excel-based business intelligence project designed to analyze and visualize the company's sales performance. The dashboard helps business managers understand important business metrics without having to analyze raw data or perform manual calculations.
 
-Manoj works in the Amazon India business team. His manager, **Ravi**, is not from a technical background. Ravi needs to understand how the business is doing without reading raw data, running formulas or working through pivot tables.
+It provides a clear overview of sales, profit, product performance, order status, returns, cancellations, payment methods, fulfilment methods, and state-wise performance through interactive KPI cards, charts, and filters.
 
-Right now, the sales data is a spreadsheet of 10,000 order rows. It holds everything Ravi needs, but it is hard to read and slow to answer simple questions such as:
+## 2. Dataset
 
-- Are sales and profit going up or down?
-- Which products and categories make us the most money?
-- How many orders are we losing to returns and cancellations?
-- How do customers pay, and how are orders delivered?
-- Which states are our biggest markets?
+Dataset File: Amazon_Sales_Data_India.xlsx
 
-**Goal:** build one simple management dashboard that turns this data into clear KPIs, charts and insights. Ravi should be able to understand the business at a glance and make better decisions.
+Sheet Name: Amazon Sales Data India
 
----
+Total Records: 10,000 orders
 
-## 2. Business Requirements
+Total Columns: 13 original columns
 
-The project brief asks for four areas.
+Time Period: January 2024 – August 2026
 
-### 2.1 Overall Sales & Profit Performance
-**Business question:** How is the business performing overall?
+Categories: 5
 
-| Required | Included |
-|---|---|
-| Total Sales | ✅ |
-| Total Profit | ✅ |
-| Total Orders | ✅ |
-| Total Units Sold | ✅ |
-| Average Order Value | ✅ |
-| Profit Margin % | ✅ |
-| Monthly Sales & Profit Trend | ✅ |
+Products: 25
 
-**Expected insight:** see whether sales and profit are improving or declining over time.
+States: 10
 
-### 2.2 Category & Product Performance
-**Business question:** Which products and categories are driving the business?
+#### The dataset contains the following information:
 
-| Required | Included |
-|---|---|
-| Category-wise Sales | ✅ |
-| Category-wise Profit | ✅ |
-| Category-wise Units Sold | ✅ |
-| Top 10 Products by Sales | ✅ |
+- Order details: Order ID and Order Date
 
-**Expected insight:** find the high-performing categories and products, and the ones that need attention.
+- Product details: Category, Product and Quantity
 
-### 2.3 Order Status & Revenue Loss
-**Business question:** How many orders are completed, and how many are being lost?
+- Financial details: Unit Price, Discount, Total Sales and Profit
 
-| Required | Included |
-|---|---|
-| Delivered Orders | ✅ |
-| Shipped Orders | ✅ |
-| Returned Orders | ✅ |
-| Cancelled Orders | ✅ |
-| Return Rate % | ✅ |
-| Cancellation Rate % | ✅ |
-| Category-wise Returns & Cancellations | ✅ |
+- Payment details: Payment Method
 
-**Expected insight:** understand how much returns and cancellations hurt the business.
+- Delivery details: Fulfilment Method and Order Status
 
-### 2.4 Payment, Fulfilment & Geographic Performance
-**Business question:** Which payment methods, fulfilment methods and states are generating business?
+- Geographic details: Shipping State
 
-| Required | Included |
-|---|---|
-| Sales by Payment Method | ✅ |
-| Profit by Payment Method | ✅ |
-| Sales by Fulfilment Method | ✅ |
-| Profit by Fulfilment Method | ✅ |
-| State-wise Sales | ✅ |
-| State-wise Profit | ✅ |
-| State-wise Orders | ✅ |
+#### The dashboard addresses four major business requirements:
 
-**Expected insight:** find the most important markets, and see how each payment and delivery channel adds to the business.
+- Overall Sales & Profit Performance: Total sales, profit, orders, units sold, average order value, profit margin and monthly trends.
 
----
+- Category & Product Performance: Category-wise sales, profit, units sold and top 10 products.
 
-## 3. Dataset
+- Order Status & Revenue Loss: Delivered, shipped, returned and cancelled orders, return rate, cancellation rate and revenue loss.
 
-**File:** `data/Amazon_Sales_Data_India.xlsx` (sheet *Amazon Sales Data India*)
-**Size:** 10,000 orders, one row per order
-**Period:** January 2024 to August 2026 (2026 data ends on 30 August)
+- Payment, Fulfilment & Geographic Performance: Payment methods, fulfilment methods and state-wise sales, profit and orders.
 
-| Column | Meaning |
-|---|---|
-| Order_ID | Unique order number |
-| Order_Date | Date the order was placed |
-| Category | Product category (5 categories) |
-| Product | Product name (25 products) |
-| Quantity | Number of units ordered |
-| Unit_Price_INR | Price of one unit in ₹ |
-| Discount_Pct | Discount given |
-| Total_Sales_INR | Order value after discount (₹) |
-| Profit_INR | Profit on the order (₹) |
-| Payment_Method | UPI, Credit/Debit Card, Cash on Delivery, Net Banking, Amazon Pay Later |
-| Fulfillment | Amazon (FBA), Seller Flex, Merchant (FBM) |
-| Order_Status | Delivered, Shipped, Returned, Cancelled |
-| Ship_State | State the order was shipped to (10 states) |
+## 3. Data Preparation
 
-The data has no missing values. Returned and cancelled orders show ₹0 profit.
+Before building the dashboard, the dataset was explored and prepared to ensure accurate calculations and meaningful visualizations.
 
----
+#### Checks performed:
 
-## 4. Approach
+- Checked all 10,000 records for missing values.
 
-1. **Understand the brief:** list every KPI and chart the manager asked for.
-2. **Explore the data:** check columns, date range, categories, states and data quality.
-3. **Build the calculations:** work out every KPI with plain Excel formulas (`SUMIFS`, `COUNTIFS`, `INDEX`/`MATCH`), so they update automatically.
-4. **Add filters:** dropdowns for **Year**, **Category** and **State** that control the whole dashboard.
-5. **Design the dashboard:** KPI cards and simple charts, grouped into the four business areas, in Amazon colours.
-6. **Check the numbers:** compare the totals with the original pivot table and test the filters.
-7. **Write the insights:** explain the results in simple language for a non-technical reader.
+- Verified the dataset structure and column names.
 
----
+- Checked order dates and converted them into appropriate date formats.
 
-## 5. Dashboard Overview
+- Reviewed product categories, payment methods, fulfilment methods and order statuses.
 
-The workbook `Amazon_India_Dashboard.xlsx` has three sheets.
+- Verified the numerical columns used for sales, profit and quantity calculations.
 
-| Sheet | Purpose |
-|---|---|
-| **Dashboard** | What the manager sees: filters, KPI cards, charts and a one-line summary |
-| **Calc** | All the calculations, as normal Excel formulas (easy to check) |
-| **Data** | The 10,000 orders, plus helper columns for Year and Month |
+- Checked the order records and Order_ID uniqueness.
 
-**Dashboard layout**
-- **Top:** title, three filter dropdowns (Year, Category, State) and an automatic one-line summary of the business
-- **Section 1:** six KPI cards, a year-on-year comparison and the monthly sales and profit trend
-- **Section 2:** category sales and profit, category units sold, and the top 10 products
-- **Section 3:** order status cards, return and cancellation rates, revenue lost, a status pie chart, and returns and cancellations by category
-- **Section 4:** payment method chart, fulfilment method chart, state sales and profit, state orders, and a state summary table
-- **Bottom:** short notes on how each number is calculated
+#### Helper fields created:
 
----
+- Year – Extracted from Order_Date.
 
-## 6. Key Insights
+- Month – Extracted from Order_Date for monthly sales and profit analysis.
 
-| Area | What we found |
-|---|---|
-| **Overall** | ₹15.58 Cr in sales and ₹3.32 Cr in profit from 10,000 orders and 24,926 units |
-| **Profit margin** | 21.3%: the business keeps about ₹21 for every ₹100 sold |
-| **Average order value** | about ₹15,579 per order |
-| **Growth** | Jan–Aug 2026 sales are up 7.5% and profit up 9.6% on Jan–Aug 2025. 2025 was nearly flat against 2024 (+0.7%) |
-| **Top category** | Electronics & Mobiles brings in most of the sales and profit |
-| **Top products** | Laptop Backpack, Power Bank 20000mAh, 5G Smartphone, Wireless Earbuds, Smartwatch |
-| **Smaller categories** | Pantry & Groceries and Beauty & Personal Care sell often but bring in little money |
-| **Order status** | 8,147 delivered (81.5%), 868 shipped, 485 returned, 500 cancelled |
-| **Lost revenue** | Return rate 4.9% and cancellation rate 5.0%. Together they cost ₹1.56 Cr, about 10% of sales |
-| **Payments** | UPI is used for about half of all orders, followed by cards and Cash on Delivery |
-| **Fulfilment** | Amazon (FBA) handles about 70% of orders |
-| **Top states** | Maharashtra, Karnataka and Delhi are the biggest markets. Kerala and Rajasthan are the smallest |
+#### Treatment of cancelled and returned orders:
 
----
+- Cancelled orders were retained because they are important for understanding business losses.
+
+- Returned orders were retained to calculate return rates and revenue loss.
+
+- Returned and cancelled orders have ₹0 profit in the dataset.
+
+- Their sales values were included when calculating gross order sales and revenue loss, rather than treating them as successful completed sales.
+
+- This approach allows management to understand both the business generated and the revenue affected by returns and cancellations.
+
+## 4. KPI Definitions
+
+The dashboard uses Excel formulas such as SUMIFS, COUNTIFS, INDEX and MATCH to calculate KPIs dynamically based on the selected filters.
+
+KPI Calculation
+
+- Total Sales = Sum of Total_Sales_INR
+
+- Total Profit = Sum of Profit_INR
+
+- Total Orders = Count of Order_ID
+
+- Units Sold = Sum of Quantity
+
+- Average Order Value = Total Sales ÷ Total Orders
+
+- Profit Margin % = (Total Profit ÷ Total Sales) × 100
+
+- Return Rate % = (Returned Orders ÷ Total Orders) × 100
+
+- Cancellation Rate % = (Cancelled Orders ÷ Total Orders) × 100
+
+- Revenue Lost = Sales value of returned + cancelled orders
+
+#### Key dashboard metrics:
+Total Sales: ₹15.58 Crore
+
+Total Profit: ₹3.32 Crore
+
+Total Orders: 10,000
+
+Total Units Sold: 24,926
+
+Average Order Value: Approximately ₹15,579
+
+Profit Margin: 21.3%
+
+## 5. Dashboard Preview
+
+The dashboard provides a single-page view of Amazon India's business performance.
+
+Dashboard features:
+Interactive Year filter
+Interactive Category filter
+Interactive State filter
+KPI cards for overall business performance
+Monthly sales and profit trend charts
+Category-wise sales, profit and quantity analysis
+Top 10 products by sales
+Order status and revenue loss analysis
+Payment and fulfilment performance
+State-wise sales, profit and order analysis
+Automatic business summary
+All dashboard calculations and charts update automatically when filters are changed.
+
+## 6. Key Findings
+1. Overall Performance: The business generated ₹15.58 Crore in sales and ₹3.32 Crore in profit from 10,000 orders, with a profit margin of 21.3%.
+2. Sales Growth: Sales increased by 7.5% and profit increased by 9.6% during January–August 2026 compared with the same period in 2025. In 2025, sales were nearly flat compared with 2024, increasing by only 0.7%.
+3. Category Performance: Electronics & Mobiles is the leading category in terms of sales and profit, making it the biggest contributor to business performance.
+4. Top Products: Laptop Backpack, Power Bank 20000mAh, 5G Smartphone, Wireless Earbuds and Smartwatch are among the leading products by sales.
+5. Order Status: Out of 10,000 orders, 8,147 were delivered, 868 were shipped, 485 were returned and 500 were cancelled.
+6. Revenue Loss: Returns and cancellations together account for approximately ₹1.56 Crore in affected sales value, representing around 10% of total sales.
+7. Payment Methods: UPI is the most frequently used payment method, accounting for approximately half of all orders.
+8. Fulfilment Performance: Amazon Fulfilment (FBA) handles approximately 70% of orders.
+9. Geographic Performance: Maharashtra, Karnataka and Delhi are the largest markets, while Kerala and Rajasthan have comparatively lower sales.
 
 ## 7. Recommendations
-
-1. **Grow Electronics & Mobiles further.** It is the main source of money, so keep stock of the top products and promote them.
-2. **Cut returns and cancellations.** Together they remove about 10% of sales. Look at the categories with the highest rates and check product descriptions, sizing guides and delivery times.
-3. **Push digital payments.** UPI already leads. Encouraging prepaid payments over Cash on Delivery can lower cancellations.
-4. **Use FBA more.** Amazon-fulfilled orders make up most of the business. Moving more sellers to FBA can improve delivery speed and reliability.
-5. **Invest in the top states, and grow the smaller ones.** Protect Maharashtra, Karnataka and Delhi, and run targeted offers in Kerala and Rajasthan.
-
----
+1. Focus on High-Performing Categories: Expand inventory and promotional activities for Electronics & Mobiles because it contributes the highest sales and profit.
+2. Reduce Returns and Cancellations: Analyze categories with higher return and cancellation rates. Improve product descriptions, sizing information and delivery reliability to reduce revenue loss.
+3. Encourage Digital Payments: Promote UPI and other prepaid payment options to reduce dependency on Cash on Delivery and potentially lower cancellation rates.
+4. Improve Fulfilment Efficiency: Strengthen Amazon Fulfilment (FBA) operations and encourage suitable sellers to use reliable fulfilment methods.
+5. Expand Geographic Reach: Maintain strong business performance in Maharashtra, Karnataka and Delhi while introducing targeted offers and marketing campaigns in Kerala and Rajasthan.
 
 ## 8. How to Use the Dashboard
+Download and open Amazon_India_Dashboard.xlsx in Microsoft Excel.
+Navigate to the Dashboard worksheet.
+Use the three dropdown filters available at the top:
+Year: Select a particular year or All.
+Category: Select a product category or All.
+State: Select a state or All.
+The KPI cards, charts and business summary automatically update based on the selected filters.
+Select All in all three filters to restore the complete business overview.
 
-1. Open `Amazon_India_Dashboard.xlsx` in Microsoft Excel.
-2. Go to the **Dashboard** sheet.
-3. Pick a **Year**, **Category** or **State** from the yellow boxes at the top.
-4. Every number, chart and the summary line update on their own.
-5. Set all three boxes back to **All** to see the full picture again.
+Note: Category comparison charts always display all five categories to make comparisons easier. Year-on-year comparisons use January–August data to ensure a fair comparison because 2026 data is available only until August.
 
-> Note: the category charts always show all five categories so you can compare them. The year-on-year comparison uses January to August only, because the 2026 data ends in August.
-
----
-
-## 9. KPI Definitions
-
-| KPI | How it is calculated |
-|---|---|
-| Total Sales | Sum of Total_Sales_INR (after discount), all orders |
-| Total Profit | Sum of Profit_INR |
-| Total Orders | Number of orders |
-| Units Sold | Sum of Quantity |
-| Average Order Value | Total Sales ÷ Total Orders |
-| Profit Margin % | Total Profit ÷ Total Sales |
-| Return Rate % | Returned orders ÷ Total Orders |
-| Cancellation Rate % | Cancelled orders ÷ Total Orders |
-| Revenue Lost | Sales value of returned + cancelled orders |
-
-₹1 Crore (Cr) = ₹1,00,00,000 · ₹1 Lakh (L) = ₹1,00,000
-
----
-
-## 10. Tools Used
-
-- **Microsoft Excel:** dashboard, formulas, charts, dropdown filters
-
----
-
-## 11. Repository Structure
-
-```
-amazon-india-dashboard/
-├── Amazon_India_Dashboard.xlsx      # The dashboard (open this)
-├── README.md                        # This file
-└── data/
-    ├── Amazon_Sales_Data_India.xlsx # Original sales data (10,000 orders)
-    └── Business_Requirements.pdf    # Project brief
-```
-
----
-
-## 12. Conclusion
-
-The dashboard turns 10,000 rows of raw data into one clear page. In a few seconds, the manager can see that the business is profitable and growing, that Electronics & Mobiles leads, that returns and cancellations cost about 10% of sales, and that Maharashtra, Karnataka and Delhi are the key markets. This supports faster and better business decisions.
+## 9. Limitations
+The dataset contains only 10,000 order records and may not represent the complete Amazon India business.
+Data is available only from January 2024 to August 2026.
+The dashboard is based on historical data and does not provide real-time sales updates.
+Customer-level analysis, customer segmentation and repeat purchase behaviour are not included.
+Product return reasons and customer feedback are not available in the dataset.
+Delivery performance is analyzed through fulfilment methods, but detailed delivery times and logistics costs are not available.
+The dashboard uses Excel formulas and charts; it does not include predictive analytics or machine learning models.
