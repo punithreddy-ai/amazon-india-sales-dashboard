@@ -329,7 +329,7 @@ State: Select a state or All.
 The KPI cards, charts and business summary automatically update based on the selected filters.
 Select All in all three filters to restore the complete business overview.
 
-Note: Category comparison charts always display all five categories to make comparisons easier. Year-on-year comparisons use January–August data to ensure a fair comparison because 2026 data is available only until August.
+##### Note: Category comparison charts always display all five categories to make comparisons easier. Year-on-year comparisons use January–August data to ensure a fair comparison because 2026 data is available only until August.
 
 ## 9. Limitations
 The dataset contains only 10,000 order records and may not represent the complete Amazon India business.
